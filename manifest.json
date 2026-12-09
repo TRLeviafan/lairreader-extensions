@@ -1,7 +1,7 @@
 {
   "id": "remanga",
   "name": "ReManga",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "lang": "ru",
   "category": "Манга",
   "icon": "📚",
@@ -11,25 +11,25 @@
   "imageHeaders": { "Referer": "https://remanga.org/" },
   "coverUrls": { "baseUrl": "https://remanga.org/media/", "trimPrefix": "media/" },
   "search": {
-    "url": "/api/search/?query={query}&count={limit}&page={page}",
-    "itemsPath": "content",
+    "url": "/api/v2/search/?query={query}&count={limit}&page={page}&field=titles",
+    "browseUrl": "/api/v2/search/catalog/?ordering=-views&page={page}&count={limit}&content=manga",
+    "itemsPath": "results",
     "fields": {
       "id": "dir",
-      "title": ["main_name", "rus_name", "en_name"],
+      "title": ["main_name", "secondary_name", "rus_name", "en_name"],
       "cover": ["cover.mid", "img.mid"]
     }
   },
   "book": {
-    "url": "/api/titles/{slug}/",
-    "dataPath": "content",
+    "url": "/api/v2/titles/{slug}/",
     "fields": {
-      "title": ["main_name", "rus_name", "en_name"],
+      "title": ["main_name", "secondary_name", "rus_name", "en_name"],
       "description": "description",
       "cover": ["cover.mid", "img.mid"]
     },
     "chaptersRequest": {
-      "url": "/api/titles/chapters/?branch_id={branchId}&count={limit}&page={page}&ordering=index",
-      "itemsPath": "content",
+      "url": "/api/v2/titles/chapters/?branch_id={branchId}&count={limit}&page={page}&ordering=index",
+      "itemsPath": "results",
       "pageSize": 100,
       "maxPages": 60,
       "branch": { "itemsPath": "branches", "idPath": "id", "countPath": "count_chapters" }
@@ -44,8 +44,7 @@
     }
   },
   "chapter": {
-    "url": "/api/titles/chapters/{chapterId}/",
-    "dataPath": "content",
+    "url": "/api/v2/titles/chapters/{chapterId}/",
     "pagesPath": "pages",
     "pageUrlPath": "link",
     "paidPath": "is_paid",
