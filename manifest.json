@@ -1,0 +1,55 @@
+{
+  "id": "remanga",
+  "name": "ReManga",
+  "version": "0.1.0",
+  "lang": "ru",
+  "category": "Манга",
+  "icon": "📚",
+  "baseUrl": "https://api.remanga.org/",
+  "formats": ["manga", "webtoon"],
+  "headers": { "Referer": "https://remanga.org/" },
+  "imageHeaders": { "Referer": "https://remanga.org/" },
+  "coverUrls": { "baseUrl": "https://remanga.org/media/", "trimPrefix": "media/" },
+  "search": {
+    "url": "/api/search/?query={query}&count={limit}&page={page}",
+    "itemsPath": "content",
+    "fields": {
+      "id": "dir",
+      "title": ["main_name", "rus_name", "en_name"],
+      "cover": ["cover.mid", "img.mid"]
+    }
+  },
+  "book": {
+    "url": "/api/titles/{slug}/",
+    "dataPath": "content",
+    "fields": {
+      "title": ["main_name", "rus_name", "en_name"],
+      "description": "description",
+      "cover": ["cover.mid", "img.mid"]
+    },
+    "chaptersRequest": {
+      "url": "/api/titles/chapters/?branch_id={branchId}&count={limit}&page={page}&ordering=index",
+      "itemsPath": "content",
+      "pageSize": 100,
+      "maxPages": 60,
+      "branch": { "itemsPath": "branches", "idPath": "id", "countPath": "count_chapters" }
+    },
+    "chapterFields": {
+      "id": "id",
+      "number": "chapter",
+      "title": "name",
+      "date": "upload_date",
+      "paid": "is_paid",
+      "freeToday": "is_free_today"
+    }
+  },
+  "chapter": {
+    "url": "/api/titles/chapters/{chapterId}/",
+    "dataPath": "content",
+    "pagesPath": "pages",
+    "pageUrlPath": "link",
+    "paidPath": "is_paid",
+    "purchasedPath": "is_bought",
+    "freePath": "is_free_today"
+  }
+}

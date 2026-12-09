@@ -1,0 +1,14 @@
+{
+  "name": "Личный тестовый репозиторий",
+  "extensions": [
+    {
+      "id": "remanga",
+      "name": "ReManga",
+      "version": "0.1.0",
+      "lang": "ru",
+      "category": "Манга",
+      "icon": "📚",
+      "manifestUrl": "manifest.json"
+    }
+  ]
+}
